@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Crop Health and Precision Farming Platform</title>
+    <meta name="description" content="AI-powered crop health analysis and precision farming platform for crop disease identification, weather information and farming recommendations.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">🌱</span>
+            <span>Smart Crop Health</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="/weather">Weather</a>
+        </div>
+
+        <div class="nav-auth">
+
+            {% if session.get('user_id') %}
+
+                <a href="/dashboard" class="login-button">Dashboard</a>
+                <a href="/crop-analysis" class="signup-button">Analyze Crop</a>
+                <a href="/logout" class="login-button">Logout</a>
+
+            {% else %}
+
+                <a href="/login" class="login-button">Login</a>
+                <a href="/register" class="signup-button">Get Started</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-shape shape-one"></div>
+        <div class="hero-shape shape-two"></div>
+
+        <div class="hero-left">
+
+            <div class="hero-badge">
+                ✦ AI Powered Precision Agriculture
+            </div>
+
+            <h1>
+                Smarter Farming.
+                <span>Healthier Crops.</span>
+            </h1>
+
+            <p>
+                Detect possible crop diseases, understand plant
+                conditions and explore intelligent farming
+                recommendations through AI-powered crop analysis.
+            </p>
+
+            <div class="hero-buttons">
+
+                {% if session.get('user_id') %}
+                    <a href="/crop-analysis" class="primary-btn">
+                        Analyze Your Crop →
+                    </a>
+                {% else %}
+                    <a href="/register" class="primary-btn">
+                        Get Started →
+                    </a>
+                {% endif %}
+
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <strong>AI</strong>
+                    <span>Disease Analysis</span>
+                </div>
+
+                <div>
+                    <strong>24/7</strong>
+                    <span>Platform Access</span>
+                </div>
+
+                <div>
+                    <strong>Smart</strong>
+                    <span>Recommendations</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-right">
+
+            <div class="dashboard-card">
+
+                <div class="dashboard-header">
+
+                    <div>
+                        <small>SMART CROP MONITOR</small>
+                        <h3>Crop Health Overview</h3>
+                    </div>
+
+                    <span class="live-dot">● AI POWERED</span>
+
+                </div>
+
+                <div class="plant-visual">
+
+                    <div class="plant-circle">🌿</div>
+
+                    <div>
+                        <span>AI Crop Analysis</span>
+                        <h2>Smart</h2>
+                        <p>Intelligent Insights</p>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="mini-card">
+                        <span>🍃</span>
+                        <small>Disease Analysis</small>
+                        <strong>AI Based</strong>
+                    </div>
+
+                    <div class="mini-card">
+                        <span>💧</span>
+                        <small>Crop Care</small>
+                        <strong>Guidance</strong>
+                    </div>
+
+                    <div class="mini-card">
+                        <span>☀️</span>
+                        <small>Weather</small>
+                        <strong>Updates</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="floating-card floating-one">
+                ✓ Smart Crop Analysis
+            </div>
+
+            <div class="floating-card floating-two">
+                AI Insights Ready
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <div class="section-heading">
+
+            <span>ABOUT OUR PLATFORM</span>
+
+            <h2>Technology for Smarter Agriculture</h2>
+
+            <p>
+                Smart Crop Health and Precision Farming Platform
+                combines artificial intelligence and digital tools
+                to support better crop monitoring and informed
+                agricultural decisions.
+            </p>
+
+        </div>
+
+        <div class="about-content">
+
+            <h3>Our Mission</h3>
+
+            <p>
+                Our mission is to make crop health monitoring
+                simpler and more accessible. The platform helps
+                users analyze crop leaf images, identify possible
+                disease patterns, understand AI confidence and
+                explore useful crop-care recommendations.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+
+        <div class="section-heading">
+
+            <span>SMART AGRICULTURE</span>
+
+            <h2>Everything Your Crops Need</h2>
+
+            <p>
+                Intelligent tools designed to support smarter,
+                faster and data-driven farming decisions.
+            </p>
+
+        </div>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">🍃</div>
+                <h3>Disease Detection</h3>
+                <p>
+                    Upload crop images and identify possible
+                    plant diseases using AI image analysis.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>AI Confidence</h3>
+                <p>
+                    View the confidence percentage of the
+                    AI-generated crop prediction.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Result Interpretation</h3>
+                <p>
+                    Understand possible disease patterns
+                    and uncertain predictions.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">☀️</div>
+                <h3>Weather Information</h3>
+                <p>
+                    Check current weather conditions
+                    for an entered city or village.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Smart Recommendations</h3>
+                <p>
+                    Explore crop-care suggestions based
+                    on the AI analysis result.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Analysis History</h3>
+                <p>
+                    Save, review and manage previous
+                    crop analysis reports.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="how-it-works">
+
+        <div class="section-heading">
+
+            <span>SIMPLE PROCESS</span>
+
+            <h2>How Our Platform Works</h2>
+
+            <p>
+                Follow a few simple steps to analyze
+                your crop image.
+            </p>
+
+        </div>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">👤</div>
+                <h3>Step 01</h3>
+                <p>Create an account and log in to the platform.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📷</div>
+                <h3>Step 02</h3>
+                <p>Upload a clear image of a crop leaf.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>Step 03</h3>
+                <p>Let the AI model analyze the uploaded image.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Step 04</h3>
+                <p>Review the result and suggested crop-care guidance.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+
+        <div class="section-heading">
+
+            <span>GET IN TOUCH</span>
+
+            <h2>Contact Us</h2>
+
+            <p>
+                Have questions or suggestions about the platform?
+                We welcome your feedback.
+            </p>
+
+        </div>
+
+        <div class="contact-content">
+
+            <p>
+                <strong>Platform:</strong>
+                Smart Crop Health and Precision Farming Platform
+            </p>
+
+            <p>
+                <strong>Purpose:</strong>
+                AI-based crop image analysis and precision farming support.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <h3>🌱 Smart Crop Health</h3>
+
+                <p>
+                    Supporting smarter agriculture through
+                    AI-powered crop analysis and digital technology.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="/crop-analysis">Crop Analysis</a>
+                <a href="/history">History</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/weather">Weather</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 Smart Crop Health and Precision Farming Platform.
+                All Rights Reserved.
+            </p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
