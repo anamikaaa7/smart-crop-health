@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Crop Health and Precision Farming Platform | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+
+            <a class="brand" href="/dashboard">
+                <span class="brand-icon">🌿</span>
+                <span>
+                    <strong>Smart Crop Health</strong>
+                    <small>Precision Farming Platform</small>
+                </span>
+            </a>
+
+            <nav class="sidebar-nav">
+                <a class="nav-link active" href="/dashboard">
+                    ⌂ &nbsp; Dashboard
+                </a>
+
+                <a class="nav-link" href="/crop-analysis">
+                    🌱 &nbsp; Analyze Crop
+                </a>
+
+                <a class="nav-link" href="/weather">
+                    ☁ &nbsp; Weather
+                </a>
+
+                <a class="nav-link" href="/history">
+                    ◷ &nbsp; History
+                </a>
+            </nav>
+
+            <a class="nav-link logout-link" href="/logout">
+                ↪ &nbsp; Logout
+            </a>
+
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+                <div class="topbar-title">
+                    <span class="topbar-eyebrow">FARM MANAGEMENT</span>
+                    <strong>Smart Crop Health</strong>
+                    <small>Precision Farming Platform</small>
+                </div>
+                <span class="profile-label">🌿 Farmer Dashboard</span>
+            </header>
+
+            <!-- Welcome Banner -->
+            <section class="farm-banner">
+                <div class="banner-content">
+
+                    <span class="banner-tag">
+                        YOUR FARM, YOUR INSIGHTS
+                    </span>
+
+                    <h1>Welcome to Your Farm! 🌱</h1>
+                    <span class="banner-subtitle">A smarter way to care for every crop.</span>
+
+                    <p>
+                        Smarter Farming, Healthier Crops.
+                        Monitor crop health, check disease symptoms
+                        and make smarter farming decisions.
+                    </p>
+
+                    <a class="primary-button" href="/crop-analysis">
+                        + Analyze a New Crop
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon green-icon">📊</div>
+                    <div>
+                        <p>Total Analyses</p>
+                        <h2>{{ total_analysis }}</h2>
+                        <small>Crop reports created</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon leaf-icon">🌿</div>
+                    <div>
+                        <p>Healthy Crops</p>
+                        <h2>{{ healthy_count }}</h2>
+                        <small>Marked as healthy</small>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon warning-icon">⚠️</div>
+                    <div>
+                        <p>Possible Disease</p>
+                        <h2>{{ disease_count }}</h2>
+                        <small>Reports needing attention</small>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">GET STARTED</span>
+                        <h2>Quick Actions</h2>
+                        <p>Choose what you want to do today.</p>
+                    </div>
+                </div>
+
+                <div class="actions-grid">
+
+                    <a class="action-card action-green"
+                       href="/crop-analysis">
+                        <span class="action-icon">📸</span>
+                        <h3>Analyze Crop</h3>
+                        <p>Upload a leaf photo for AI analysis.</p>
+                        <span class="action-arrow">Start analysis →</span>
+                    </a>
+
+                    <a class="action-card action-blue" href="/weather">
+                        <span class="action-icon">🌦️</span>
+                        <h3>Local Weather</h3>
+                        <p>Check weather for your area.</p>
+                        <span class="action-arrow">Check weather →</span>
+                    </a>
+
+                    <a class="action-card action-purple" href="/history">
+                        <span class="action-icon">📋</span>
+                        <h3>Analysis History</h3>
+                        <p>Review your previous crop reports.</p>
+                        <span class="action-arrow">View history →</span>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Latest Report -->
+            <section class="dashboard-section latest-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">RECENT ACTIVITY</span>
+                        <h2>Latest Crop Analysis</h2>
+                        <p>Your most recent available report.</p>
+                    </div>
+
+                    <a class="text-link" href="/history">
+                        View history →
+                    </a>
+                </div>
+
+                {% if latest_report %}
+
+                <div class="latest-report-card">
+
+                    <div class="report-leaf-icon">🌱</div>
+
+                    <div class="report-details">
+                        <span class="report-label">LATEST REPORT</span>
+
+                        <h3>{{ latest_report.disease }}</h3>
+
+                        <p>
+                            <strong>Confidence / Score:</strong>
+                            {{ latest_report.health_score }}%
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ latest_report.severity }}
+                        </p>
+                    </div>
+
+                    <a class="report-button" href="/crop-analysis">
+                        Analyze Again
+                    </a>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty-report">
+                    <span>🌾</span>
+                    <h3>Your crop reports will appear here</h3>
+                    <p>Upload a clear crop leaf photo to get started.</p>
+
+                    <a class="primary-button" href="/crop-analysis">
+                        Analyze Your First Crop
+                    </a>
+                </div>
+
+                {% endif %}
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+                🌿 Smart Crop Health and Precision Farming Platform
+                <span> · </span>
+                Smarter Farming, Healthier Crops
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
