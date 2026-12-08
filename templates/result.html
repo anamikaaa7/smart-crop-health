@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Analysis Result | Smart Crop Health</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #edf5ec;
+            margin: 0;
+            color: #203527;
+        }
+
+        .page {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 8px 28px #163b2110;
+            overflow-wrap: anywhere;
+        }
+
+        img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #f6f8f6;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            color: #287744;
+        }
+
+        .muted {
+            color: #657467;
+            line-height: 1.6;
+        }
+
+        .status {
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #fff4d6;
+            color: #765414;
+            line-height: 1.5;
+        }
+
+        h1, h2 {
+            color: #236b3b;
+        }
+
+        .confidence-track {
+            height: 9px;
+            background: #e5ece5;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: #398451;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<main class="page">
+
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('crop_analysis') }}">New Analysis</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('weather') }}">Weather</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <h1>🌱 Crop Analysis Report</h1>
+
+    <div class="grid">
+
+        <section class="card">
+            <h2>AI Prediction</h2>
+
+            <img
+                src="{{ url_for('static', filename='uploads/' + image_file) }}"
+                alt="Uploaded crop leaf"
+            >
+
+            <p>
+                <strong>Prediction:</strong>
+                {{ disease }}
+            </p>
+
+            <p>
+                <strong>AI Confidence:</strong>
+                {% if ai_confidence is defined and ai_confidence is not none %}
+                    {{ ai_confidence }}%
+                {% else %}
+                    Not available
+                {% endif %}
+            </p>
+
+            {% if ai_confidence is defined and ai_confidence is not none %}
+            <div class="confidence-track">
+                <div
+                    class="confidence-fill"
+                    style="width: {{ [[ai_confidence|int, 0]|max, 100]|min }}%;"
+                ></div>
+            </div>
+            {% endif %}
+
+            <p>
+                <strong>Status:</strong>
+                {{ severity }}
+            </p>
+
+            {% if severity == "Uncertain Result" %}
+                <p class="status">
+                    The AI confidence is below the review threshold.
+                    This prediction is uncertain and should not be treated
+                    as a confirmed diagnosis. Please upload a clear,
+                    well-lit leaf photo.
+                </p>
+            {% elif severity == "Needs Review" %}
+                <p class="status">
+                    This is a possible disease classification, not a
+                    confirmed diagnosis. Please verify it with an
+                    agriculture expert before treatment.
+                </p>
+            {% elif severity == "Possible Healthy" %}
+                <p class="muted">
+                    The AI classifies this leaf as possibly healthy.
+                    This does not guarantee that the crop is disease-free.
+                </p>
+            {% endif %}
+
+            <p>
+                <strong>Recommendation:</strong>
+                {{ recommendation }}
+            </p>
+
+            <p class="muted">
+                AI confidence indicates how strongly the model favours
+                its predicted class. It is not a crop health score and
+                does not guarantee prediction accuracy.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>🌦️ Current Weather{% if city %}: {{ city }}{% endif %}</h2>
+
+            {% if weather %}
+                <p><strong>Location:</strong> {{ weather.location }}</p>
+                <p><strong>Temperature:</strong> {{ weather.temperature }}°C</p>
+                <p><strong>Humidity:</strong> {{ weather.humidity }}%</p>
+                <p><strong>Condition:</strong> {{ weather.condition }}</p>
+            {% elif weather_error %}
+                <p>{{ weather_error }}</p>
+            {% else %}
+                <p>
+                    Add a city or village during the next analysis
+                    to show weather here.
+                </p>
+            {% endif %}
+
+            <p class="muted">
+                Weather provides environmental context but does not
+                confirm a crop disease.
+            </p>
+        </section>
+
+    </div>
+
+    <p>
+        <a href="{{ url_for('crop_analysis') }}">Analyze another crop</a>
+    </p>
+
+</main>
+</body>
+</html>
