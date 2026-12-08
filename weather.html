@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="weather-container">
+
+        <h1>🌦️ Smart Weather Advisory</h1>
+
+        <p>Enter your city to check current weather conditions.</p>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter city name"
+                required
+            >
+
+            <button type="submit">
+                Check Weather
+            </button>
+
+        </form>
+
+
+        {% if weather %}
+
+            <div class="weather-result">
+
+                <h2>{{ city }}</h2>
+
+                <p>
+                    <strong>Temperature:</strong>
+                    {{ weather.temperature }}°C
+                </p>
+
+                <p>
+                    <strong>Humidity:</strong>
+                    {{ weather.humidity }}%
+                </p>
+
+                <p>
+                    <strong>Condition:</strong>
+                    {{ weather.condition }}
+                </p>
+
+
+                <h3>🌱 Crop Weather Advisory</h3>
+
+                {% if weather.condition == "Rainy"
+                      or weather.condition == "Rain Showers" %}
+
+                    <p>
+                        High moisture conditions may increase the risk
+                        of fungal crop diseases. Avoid unnecessary
+                        irrigation and monitor crop leaves regularly.
+                    </p>
+
+                {% elif weather.condition == "Thunderstorm" %}
+
+                    <p>
+                        Thunderstorm conditions may damage young crops.
+                        Avoid field work during storms and protect
+                        sensitive plants where possible.
+                    </p>
+
+                {% elif weather.condition == "Foggy" %}
+
+                    <p>
+                        Fog and moisture may increase fungal disease risk.
+                        Maintain proper airflow and monitor leaves regularly.
+                    </p>
+
+                {% elif weather.humidity >= 80 %}
+
+                    <p>
+                        High humidity may increase crop disease risk.
+                        Maintain good airflow and inspect crops regularly.
+                    </p>
+
+                {% elif weather.temperature >= 35 %}
+
+                    <p>
+                        High temperature may cause heat stress.
+                        Monitor soil moisture and provide suitable
+                        irrigation when required.
+                    </p>
+
+                {% elif weather.temperature <= 10 %}
+
+                    <p>
+                        Low temperature may affect crop growth.
+                        Protect young and temperature-sensitive crops.
+                    </p>
+
+                {% elif weather.condition == "Clear Sky" %}
+
+                    <p>
+                        Weather conditions are generally suitable
+                        for crop growth. Continue normal monitoring
+                        and irrigation practices.
+                    </p>
+
+                {% elif weather.condition == "Cloudy" %}
+
+                    <p>
+                        Cloudy conditions are generally safe,
+                        but continue monitoring humidity and
+                        possible fungal symptoms.
+                    </p>
+
+                {% else %}
+
+                    <p>
+                        Current weather conditions appear manageable.
+                        Continue regular crop monitoring and
+                        normal farming practices.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+
+        {% if error %}
+
+            <div class="weather-error">
+                <p>{{ error }}</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
