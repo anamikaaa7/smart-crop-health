@@ -1,1 +1,37 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body{font-family:Arial,sans-serif;background:#edf5ec;margin:0;color:#203527}
+    .page{max-width:760px;margin:40px auto;padding:24px}
+    .panel{background:white;padding:28px;border-radius:18px;box-shadow:0 8px 28px #163b2110}
+    input{box-sizing:border-box;max-width:100%;padding:12px;border:1px solid #cbd8cc;border-radius:8px;margin:8px 0 18px}
+    input[type=text],input[type=file]{width:100%}button{padding:12px 20px;border:0;border-radius:9px;background:#287744;color:white;font-weight:bold;cursor:pointer}
+    .error{color:#a32323;background:#fff0f0;padding:10px;border-radius:8px}
+    nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}nav a{color:#287744}
+  </style>
+</head>
+<body><main class="page">
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('history') }}">History</a>
+    <a href="{{ url_for('weather') }}">Weather</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+  <section class="panel">
+    <h1>🌿 Crop Health Analysis</h1>
+    <p>Hi {{ session.get('username', 'there') }}! Upload a clear leaf photo. Add a city or village to show current weather beside the crop analysis.</p>
+    {% if message %}<p class="error">{{ message }}</p>{% endif %}
+    <form method="POST" enctype="multipart/form-data">
+      <label for="crop_image"><strong>Leaf photo (JPG, JPEG or PNG)</strong></label><br>
+      <input id="crop_image" type="file" name="crop_image" accept=".jpg,.jpeg,.png" required><br>
+      <label for="city"><strong>City / village for weather</strong></label>
+      <input id="city" type="text" name="city" placeholder="e.g. Mullana or Ambala">
+      <button type="submit">🔍 Analyze Crop</button>
+    </form>
+    <p>You'll see the AI prediction, confidence, recommendation and weather on the next page.</p>
+  </section>
+</main></body></html>
