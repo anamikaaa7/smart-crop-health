@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Smart Crop Health</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}?v=3">
+</head>
+<body class="auth-page">
+    <main class="auth-card register-card">
+        <a href="/" class="auth-brand">🌱 Smart Crop Health</a>
+
+        <div class="auth-heading">
+            <span class="auth-label">JOIN OUR COMMUNITY</span>
+            <h1>Create your account</h1>
+            <p>Start tracking your crop health with AI.</p>
+        </div>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            <label for="username">Your name</label>
+            <input id="username" type="text" name="username"
+                   autocomplete="name" placeholder="Enter your name" required>
+
+            <label for="email">Email address</label>
+            <input id="email" type="email" name="email"
+                   autocomplete="email" placeholder="Enter your email" required>
+
+            <label for="password">Password (at least 8 characters)</label>
+            <input id="password" type="password" name="password"
+                   minlength="8" autocomplete="new-password"
+                   placeholder="Create a password" required>
+
+            <label for="confirm_password">Confirm password</label>
+            <input id="confirm_password" type="password"
+                   name="confirm_password" minlength="8"
+                   autocomplete="new-password"
+                   placeholder="Re-enter your password" required>
+
+            <button type="submit">Create Account →</button>
+        </form>
+
+        <p class="auth-switch">
+            Already have an account? <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
+        <a href="/" class="back-home">← Back to Home</a>
+    </main>
+</body>
+</html>
